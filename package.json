@@ -1,0 +1,41 @@
+{
+  "name": "webgpu-llm",
+  "version": "0.1.0",
+  "description": "Train BPE tokenizers and small transformer LLMs entirely in the browser on WebGPU — forward pass, backward pass, AdamW, all in hand-written WGSL. No server, no Python.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Uğur Toprakdeviren",
+  "homepage": "https://llm.istanbul/learn/en",
+  "repository": { "type": "git", "url": "git+https://github.com/toprakdeviren/webgpu-llm.git" },
+  "bugs": { "url": "https://github.com/toprakdeviren/webgpu-llm/issues" },
+  "keywords": [
+    "webgpu", "wgsl", "llm", "transformer", "gpu", "machine-learning",
+    "deep-learning", "bpe", "tokenizer", "attention", "browser", "training", "from-scratch"
+  ],
+  "sideEffects": false,
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": "./index.js",
+    "./bpe": "./src/bpe/index.js",
+    "./llm": "./src/llm/index.js",
+    "./pretokenizer": "./src/wasm/pre_tokenizer.mjs",
+    "./worker": "./src/bpe/bpe-worker.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:shaders": "node tools/inline-shaders.mjs",
+    "prepublishOnly": "node tools/inline-shaders.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

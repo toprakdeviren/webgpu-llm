@@ -1,0 +1,24 @@
+# wgslconfig.toml — preamble injection rules for the corpus.
+#
+# `00_shared.wgsl` carries the helpers (constants, `flat_id`,
+# `wg_reduce_*`) used by every kernel.  It has no `@compute` entry
+# points and no kernel markers — pure module-scope helpers, safe
+# to concatenate verbatim in front of any `*.wgsl` in this dir.
+#
+# `00_infrastructure.wgsl` is NOT a preamble: it's a multi-kernel
+# file (fill_zero, axpy, …) with its own bindings.  Adding it here
+# would splat every kernel's `var<…>` declarations into the same
+# scope of every other file → spurious "redeclaration of n" /
+# "redeclaration of dst" diagnostics.  It picks up `00_shared.wgsl`
+# via the glob below like every other kernel file.
+#
+# Read by libwgsl via `wgsl_project_open` (or
+# `wgsl_project_open_from_string` from the WASM-side embedder).
+
+[preamble]
+files = [
+    "00_shared.wgsl",
+]
+auto_inject_into = [
+    "*.wgsl",
+]
